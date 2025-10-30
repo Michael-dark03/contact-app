@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title or 'Contact App' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <span class="nav-brand"><a href="{{ url_for('dashboard') }}">ContactApp</a></span>
+    <a href="{{ url_for('dashboard') }}">Home</a>
+    <a href="{{ url_for('websocket_demo') }}">WebSocket Demo</a>
+    <span class="nav-fill"></span>
+    {% if session.get('user_id') %}
+      <span class="nav-user">{{ session.get('username') }}</span>
+      <a class="btn btn-ghost" href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a class="btn btn-ghost" href="{{ url_for('login') }}">Login</a>
+      <a class="btn" href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-area">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

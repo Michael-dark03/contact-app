@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="grid grid-2">
+  <section class="card">
+    <h2>Create/Update Contact</h2>
+    <form method="post">
+      <label>Mobile Phone
+        <input type="text" name="mobile" placeholder="e.g. +1234567890">
+      </label>
+      <label>Email
+        <input type="email" name="email" placeholder="name@example.com">
+      </label>
+      <label>Address
+        <input type="text" name="address" placeholder="Street, City">
+      </label>
+      <label>Registration Number
+        <input type="text" name="registration_number" placeholder="REG-001" required>
+      </label>
+      <div class="actions">
+        <button class="btn" type="submit">Save Contact</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Search Contact</h2>
+    <form method="get">
+      <label>Registration Number
+        <input type="text" name="q" placeholder="Enter registration number" value="{{ request.args.get('q','') }}" required>
+      </label>
+      <div class="actions">
+        <button class="btn" type="submit">Search</button>
+      </div>
+    </form>
+
+    {% if found %}
+    <div class="result" style="margin-top:12px">
+      <h3>Result</h3>
+      <div class="card" style="padding:12px">
+        <div><strong>Registration #:</strong> {{ found.registration_number }}</div>
+        <div><strong>Mobile:</strong> {{ found.mobile or '-' }}</div>
+        <div><strong>Email:</strong> {{ found.email or '-' }}</div>
+        <div><strong>Address:</strong> {{ found.address or '-' }}</div>
+        <div><strong>Owner (username):</strong> {{ found.username or '-' }}</div>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
